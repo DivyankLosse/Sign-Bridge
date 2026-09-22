@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Button from '../components/ui/Button';
 
 const Landing = () => {
@@ -164,8 +164,12 @@ const Landing = () => {
                         {/* Center Orb */}
                         <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-full bg-surface-container-high border border-primary/20 flex flex-col items-center justify-center relative z-20 glow-soft">
                             <div className="absolute inset-0 bg-primary/5 blur-xl rounded-full"></div>
-                            <span className="text-2xl sm:text-3xl font-bold font-headline text-on-surface">20k+</span>
-                            <span className="text-on-surface-variant text-xs sm:text-sm font-medium">Translations</span>
+                            {/* Was a hardcoded "20k+ Translations". Nothing measures
+                                translation volume, so the figure was invented. Replaced
+                                with what the project actually is rather than a number
+                                that cannot be backed up. */}
+                            <span className="text-2xl sm:text-3xl font-bold font-headline text-on-surface">ASL</span>
+                            <span className="text-on-surface-variant text-xs sm:text-sm font-medium">Sign &harr; Text</span>
                         </div>
                         
                         {/* Concentric Rings */}
