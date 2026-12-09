@@ -11,33 +11,40 @@ const ProgressTracker = () => {
     const progressPercent = Math.min(100, Math.round((progress.xp % 500) / 500 * 100));
 
     return (
-        <div className="flex items-center gap-6 bg-white/5 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10 mb-8 w-full">
-            <div className="flex items-center gap-3 pr-6 border-r border-white/10">
-                <div className={`p-2 rounded-xl flex items-center justify-center ${progress.dailyStreak.count > 0 ? 'bg-orange-500/20 text-orange-400' : 'bg-gray-800 text-gray-500'}`}>
-                    <Flame className="w-6 h-6" />
+        <div className="surface-panel mb-8 flex w-full flex-col gap-4 rounded-xl p-5 sm:flex-row sm:items-center sm:gap-6">
+            <div className="flex items-center gap-3 sm:border-r sm:border-outline sm:pr-6">
+                <div className={`flex items-center justify-center rounded-lg p-2 ${progress.dailyStreak.count > 0 ? 'bg-primary/15 text-primary' : 'bg-surface-container text-subtle'}`}>
+                    <Flame aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <div>
-                    <div className="text-xs text-gray-400 uppercase tracking-widest font-bold">Daily Streak</div>
-                    <div className="font-bold text-white">{progress.dailyStreak.count || 0} {progress.dailyStreak.count === 1 ? 'Day' : 'Days'}</div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Daily streak</div>
+                    <div className="font-semibold text-ink">{progress.dailyStreak.count || 0} {progress.dailyStreak.count === 1 ? 'day' : 'days'}</div>
                 </div>
             </div>
 
-            <div className="flex-grow">
-                 <div className="flex justify-between items-end mb-2">
-                     <span className="text-sm font-medium text-white">Rank Progress</span>
-                     <span className="text-xs text-gray-400">{progress.xp} / {nextRank} XP</span>
-                 </div>
-                 <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
-                     <div 
-                        className="h-full bg-gradient-to-r from-primary to-tertiary transition-all duration-1000 ease-out" 
+            <div className="grow">
+                <div className="mb-2 flex items-end justify-between">
+                    <span className="text-sm font-medium text-ink">Rank progress</span>
+                    <span className="text-xs text-subtle">{progress.xp} / {nextRank} XP</span>
+                </div>
+                <div
+                    role="progressbar"
+                    aria-label="Rank progress"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progressPercent}
+                    className="h-2 overflow-hidden rounded-full bg-surface-container-high"
+                >
+                    <div
+                        className="h-full bg-primary transition-all duration-1000 ease-out"
                         style={{ width: `${progressPercent}%` }}
                     />
-                 </div>
+                </div>
             </div>
-            
-            <div className="pl-6 border-l border-white/10">
-                <div className="text-xs text-gray-400 uppercase tracking-widest font-bold text-right">Signs Learned</div>
-                <div className="font-bold text-white text-right text-xl">{progress.signsLearned.length}</div>
+
+            <div className="sm:border-l sm:border-outline sm:pl-6">
+                <div className="text-right text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Signs learned</div>
+                <div className="text-right font-headline text-2xl text-ink">{progress.signsLearned.length}</div>
             </div>
         </div>
     );
@@ -67,32 +74,32 @@ const LearnPage = () => {
     };
 
     return (
-        <div className="p-8 max-w-7xl mx-auto h-full min-h-screen">
-            <header className="mb-6">
-                <h1 className="text-4xl font-bold text-white mb-2">Learn ASL</h1>
-                <p className="text-gray-400 text-lg">Master sign language step-by-step with interactive AI.</p>
+        <div className="mx-auto h-full min-h-screen max-w-6xl p-4 pb-24 md:p-8 md:pb-8">
+            <header className="mb-6 space-y-2">
+                <h1 className="font-headline text-3xl tracking-tight text-ink md:text-4xl">Learn ASL</h1>
+                <p className="text-lg text-muted">Practice signs one level at a time.</p>
             </header>
 
             {!activeSubLevel && <ProgressTracker />}
 
             {/* View Dispatcher */}
             {activeSubLevel ? (
-                <SubLevelEngine 
-                    level={activeSubLevel.level} 
-                    subLevel={activeSubLevel.subLevel} 
-                    onBack={() => setActiveSubLevel(null)} 
-                    onComplete={handleCompleteSubLevel} 
+                <SubLevelEngine
+                    level={activeSubLevel.level}
+                    subLevel={activeSubLevel.subLevel}
+                    onBack={() => setActiveSubLevel(null)}
+                    onComplete={handleCompleteSubLevel}
                 />
             ) : selectedLevel ? (
-                <SubLevelSelector 
-                    level={selectedLevel} 
-                    onBack={handleBackToMap} 
-                    onStartSubLevel={handleStartSubLevel} 
+                <SubLevelSelector
+                    level={selectedLevel}
+                    onBack={handleBackToMap}
+                    onStartSubLevel={handleStartSubLevel}
                 />
             ) : (
-                <LevelMap 
-                    onSelectLevel={handleLevelSelect} 
-                    selectedLevel={selectedLevel} 
+                <LevelMap
+                    onSelectLevel={handleLevelSelect}
+                    selectedLevel={selectedLevel}
                 />
             )}
         </div>

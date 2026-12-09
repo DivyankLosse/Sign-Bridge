@@ -13,7 +13,7 @@ export const ChallengeMode = ({ level, subLevel, onComplete }) => {
     const [streak, setStreak] = useState(0);
     const [score, setScore] = useState(0);
     const [isSuccessState, setIsSuccessState] = useState(false);
-    
+
     const { logActivity } = useLearnTranscript();
     const timerRef = useRef(null);
 
@@ -55,13 +55,13 @@ export const ChallengeMode = ({ level, subLevel, onComplete }) => {
             setIsSuccessState(true);
             const newStreak = streak + 1;
             setStreak(newStreak);
-            
+
             // Base points + streak multiplier
             let points = 10;
             if (newStreak >= 3) points = 20;
             if (newStreak >= 5) points = 30;
             if (newStreak >= 10) points = 50;
-            
+
             setScore(prev => prev + points);
 
             logActivity({
@@ -89,41 +89,41 @@ export const ChallengeMode = ({ level, subLevel, onComplete }) => {
     };
 
     return (
-        <div className="flex flex-col h-full flex-grow relative p-6">
-            <div className="flex justify-between items-center mb-6">
+        <div className="relative flex h-full grow flex-col p-6">
+            <div className="mb-6 flex items-center justify-between">
                  <div className="flex items-center gap-4">
-                     <div className="flex items-center gap-2 text-red-400 font-bold uppercase tracking-wider text-sm bg-red-500/10 px-4 py-1.5 rounded-full">
-                         <Timer className="w-4 h-4" />
+                     <div className="flex items-center gap-2 rounded-full border border-danger/40 bg-danger-soft px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-danger">
+                         <Timer aria-hidden="true" className="h-4 w-4" />
                          {timeRemaining}s
                      </div>
-                     <div className="text-xl font-bold text-white">Score: {score}</div>
+                     <div className="font-headline text-xl text-ink">Score: {score}</div>
                  </div>
 
                  <AnimatePresence>
                      {streak >= 3 && (
-                         <motion.div 
+                         <motion.div
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.5, opacity: 0 }}
-                            className="flex items-center gap-1 text-orange-400 font-bold bg-orange-500/20 px-3 py-1 rounded-lg"
+                            className="flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1 font-semibold text-primary"
                         >
-                             <Zap className="w-5 h-5 fill-current animate-pulse" />
-                             {streak}x Streak!
+                             <Zap aria-hidden="true" className="h-5 w-5 fill-current" />
+                             {streak}x streak
                          </motion.div>
                      )}
                  </AnimatePresence>
             </div>
 
-            <div className="text-center mb-8">
-                <div className="text-sm text-gray-500 mb-2">Prepare next: {challengeQueue[currentIndex+1]?.sign || 'Finish line'}</div>
-                <h2 className="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500 drop-shadow-lg">
+            <div className="mb-8 text-center">
+                <div className="mb-2 text-sm text-subtle">Next: {challengeQueue[currentIndex+1]?.sign || 'finish'}</div>
+                <h2 className="font-headline text-7xl tracking-tight text-ink md:text-8xl">
                     {currentSign.sign}
                 </h2>
             </div>
 
-            <div className="flex-grow w-full max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(239,68,68,0.15)] relative border border-red-500/20">
-                <CameraTrainer 
-                    isActive={!isSuccessState && timeRemaining > 0} 
+            <div className="relative mx-auto h-full w-full max-w-2xl grow overflow-hidden rounded-xl border border-danger/40">
+                <CameraTrainer
+                    isActive={!isSuccessState && timeRemaining > 0}
                     fps={5}
                     expectedSign={currentSign.sign}
                     onStablePrediction={handleStablePrediction}
@@ -132,15 +132,15 @@ export const ChallengeMode = ({ level, subLevel, onComplete }) => {
 
                 <AnimatePresence>
                     {isSuccessState && (
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, x: -100 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: 100 }}
                             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                            className="absolute inset-0 bg-red-500/80 backdrop-blur-md z-40 flex flex-col items-center justify-center text-white"
+                            className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-primary text-background"
                         >
-                            <Zap className="w-24 h-24 mb-4 fill-white" />
-                            <h3 className="text-4xl font-black italic">FAST!</h3>
+                            <Zap aria-hidden="true" className="mb-4 h-20 w-20 fill-current" />
+                            <h3 className="font-headline text-4xl italic">Fast</h3>
                         </motion.div>
                     )}
                 </AnimatePresence>

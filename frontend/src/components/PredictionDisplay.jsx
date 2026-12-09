@@ -8,52 +8,51 @@ const PredictionDisplay = ({ data, useNlp }) => {
     const isDetected = !!raw;
 
     return (
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shrink-0 shadow-lg">
-            <h3 className="text-sm font-medium text-gray-400 mb-4 uppercase tracking-wider flex items-center justify-between">
+        <div className="surface-panel shrink-0 rounded-xl p-6">
+            <h3 className="mb-4 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                 <div className="flex items-center gap-2">
-                    Current Sign
+                    Current sign
                     {isDetected && (
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
-                            data.mode === 'word' 
-                            ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' 
-                            : 'bg-amber-500/10 border-amber-500/20 text-amber-400'
+                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                            data.mode === 'word'
+                                ? 'border-primary/40 bg-primary/10 text-primary'
+                                : 'border-outline bg-surface-soft text-muted'
                         }`}>
                             {data.mode === 'word' ? 'WLASL WORD' : 'ASL SPELL'}
                         </span>
                     )}
                 </div>
                 {isDetected && (
-                    <span className="flex items-center gap-1 text-xs bg-white/5 px-2 py-1 rounded border border-white/5">
-                        <Activity className="w-3 h-3 text-primary" />
+                    <span className="flex items-center gap-1 rounded-md border border-outline bg-surface-soft px-2 py-1 text-xs normal-case tracking-normal text-ink">
+                        <Activity aria-hidden="true" className="h-3 w-3 text-primary" />
                         Conf: {(confidence * 100).toFixed(0)}%
                     </span>
                 )}
             </h3>
 
-            <div className="mb-4 min-h-[4rem] flex items-center">
+            <div className="mb-4 flex min-h-[4rem] items-center">
                 {isDetected ? (
                     <div className="w-full">
-                        <div className="text-4xl font-bold text-white mb-2 tracking-tight animate-fade-in">
+                        <div className="animate-fade-in mb-2 font-headline text-4xl tracking-tight text-ink">
                             {useNlp ? corrected : raw}
                         </div>
                         {useNlp && raw !== corrected && (
-                            <div className="text-sm text-gray-500 flex items-center gap-1 font-mono">
-                                <span className="text-gray-400">Raw:</span> {raw}
+                            <div className="flex items-center gap-1 font-mono text-sm text-subtle">
+                                <span className="text-muted">Raw:</span> {raw}
                             </div>
                         )}
                     </div>
                 ) : (
-                    <div className="text-gray-600 text-lg flex items-center gap-2">
-                        <span className="material-symbols-outlined animate-pulse">sign_language</span>
+                    <div className="flex items-center gap-2 text-lg text-subtle">
+                        <span aria-hidden="true" className="material-symbols-outlined animate-pulse">sign_language</span>
                         Waiting for gesture...
                     </div>
                 )}
             </div>
 
-            {/* Confidence Bar */}
-            <div className="h-1.5 w-full bg-gray-800 rounded-full overflow-hidden">
-                <div 
-                    className="h-full bg-gradient-to-r from-primary to-purple-400 transition-all duration-300 ease-out" 
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-container-high">
+                <div
+                    className="h-full bg-primary transition-all duration-300 ease-out"
                     style={{ width: `${confidence * 100}%` }}
                 ></div>
             </div>

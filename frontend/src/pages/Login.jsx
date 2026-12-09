@@ -39,8 +39,7 @@ export default function Login() {
           Welcome <span className="text-primary">Back</span>
         </>
       }
-      description="Continue your journey seamlessly. Authenticate to access your saved translations, account history, and personalized linguistic workflows."
-      badge="Secure Auth"
+      description="Sign in to see your saved translations and history."
       footerLink={{
         copy: "Don't have an account?",
         to: '/signup',

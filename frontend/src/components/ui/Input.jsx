@@ -25,7 +25,7 @@ export default function Input({
         aria-invalid={error ? 'true' : undefined}
         className={joinClasses(
           'block w-full rounded-lg border bg-surface px-4 py-3 text-base text-ink placeholder:text-subtle shadow-none transition duration-200',
-          'border-outline hover:border-primary/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25',
+          'border-outline hover:border-primary/50 focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/25',
           error && 'border-danger bg-danger-soft focus:border-danger focus:ring-danger/25',
           inputClassName,
         )}

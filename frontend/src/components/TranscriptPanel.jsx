@@ -1,6 +1,9 @@
 import React, { useRef, useEffect, useMemo } from 'react';
 import { MessageSquare, Copy, Download, Trash2 } from 'lucide-react';
 
+const iconButtonClass =
+    'rounded-md p-1.5 text-muted transition-colors hover:bg-surface-container hover:text-ink disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary';
+
 const TranscriptPanel = ({ entries, onClear }) => {
     const scrollRef = useRef(null);
     const normalizedEntries = useMemo(() => (
@@ -39,72 +42,78 @@ const TranscriptPanel = ({ entries, onClear }) => {
     };
 
     return (
-        <div className="bg-white/5 border border-white/10 rounded-2xl flex flex-col flex-grow overflow-hidden shadow-lg h-full min-h-[260px]">
-            <div className="p-4 border-b border-white/10 flex justify-between items-center shrink-0 bg-white/5">
-                <h3 className="text-sm font-medium text-white flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-primary" />
-                    Session Transcript
+        <section className="surface-panel flex h-full min-h-[260px] grow flex-col overflow-hidden rounded-xl">
+            <div className="flex shrink-0 items-center justify-between border-b border-outline px-4 py-3">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <MessageSquare aria-hidden="true" className="h-4 w-4 text-primary" />
+                    Session transcript
                 </h3>
                 <div className="flex items-center gap-1">
-                    <button 
+                    <button
+                        type="button"
                         onClick={copyTranscript}
-                        className="text-gray-400 hover:text-white p-1 transition-colors"
+                        className={iconButtonClass}
                         title="Copy full text"
+                        aria-label="Copy full text"
                         disabled={normalizedEntries.length === 0}
                     >
-                        <Copy className="w-4 h-4" />
+                        <Copy aria-hidden="true" className="h-4 w-4" />
                     </button>
                     <button
+                        type="button"
                         onClick={downloadTranscript}
-                        className="text-gray-400 hover:text-white p-1 transition-colors"
+                        className={iconButtonClass}
                         title="Download transcript"
+                        aria-label="Download transcript"
                         disabled={normalizedEntries.length === 0}
                     >
-                        <Download className="w-4 h-4" />
+                        <Download aria-hidden="true" className="h-4 w-4" />
                     </button>
                     {onClear && (
                         <button
+                            type="button"
                             onClick={onClear}
-                            className="text-gray-400 hover:text-white p-1 transition-colors"
+                            className={iconButtonClass}
                             title="Clear transcript"
+                            aria-label="Clear transcript"
                             disabled={normalizedEntries.length === 0}
                         >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 aria-hidden="true" className="h-4 w-4" />
                         </button>
                     )}
                 </div>
             </div>
-            
-            <div 
+
+            <div
                 ref={scrollRef}
-                className="flex-grow p-4 overflow-y-auto space-y-3 custom-scrollbar"
+                className="custom-scrollbar grow space-y-3 overflow-y-auto p-4"
             >
                 {normalizedEntries.length === 0 ? (
-                    <div className="h-full flex items-center justify-center text-gray-500 text-sm">
+                    <div className="flex h-full items-center justify-center text-sm text-subtle">
                         No translations recorded yet
                     </div>
                 ) : (
-                    <div className="space-y-2">
+                    <ul className="space-y-2">
                         {normalizedEntries.map((entry, idx) => (
-                            <div
-                                key={idx} 
-                                className="px-3 py-2 bg-primary/10 border border-primary/20 text-white rounded-lg text-sm animate-scale-in"
+                            <li
+                                key={idx}
+                                className="animate-scale-in rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm text-ink"
                                 title={`Conf: ${(entry.confidence * 100).toFixed(0)}%`}
                             >
                                 {entry.text}
-                            </div>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 )}
             </div>
             {normalizedEntries.length > 0 && (
-                <div className="p-3 border-t border-white/10 bg-black/20 shrink-0">
-                    <p className="text-gray-300 font-medium leading-relaxed">
+                <div className="shrink-0 border-t border-outline bg-surface-soft p-3">
+                    <p className="font-medium leading-relaxed text-ink">
                         {normalizedEntries.map(e => e.text).join(' ')}
                     </p>
                 </div>
             )}
-        </div>
+        </section>
     );
 };
 

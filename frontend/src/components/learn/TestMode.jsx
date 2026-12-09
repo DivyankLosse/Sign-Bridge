@@ -12,7 +12,7 @@ export const TestMode = ({ level, subLevel, onComplete }) => {
     const [showHint, setShowHint] = useState(false);
     const [isSuccessState, setIsSuccessState] = useState(false);
     const currentSign = signs[currentIndex];
-    
+
     const { logActivity } = useLearnTranscript();
 
     // In a real scenario, you'd calculate a score based on time or hints used
@@ -66,25 +66,25 @@ export const TestMode = ({ level, subLevel, onComplete }) => {
     };
 
     return (
-        <div className="flex flex-col h-full flex-grow relative p-6">
-            <div className="flex justify-between items-center mb-6">
-                 <div className="text-orange-400 font-bold uppercase tracking-wider text-sm">
-                     Test Mode: Show me...
+        <div className="relative flex h-full grow flex-col p-6">
+            <div className="mb-6 flex items-center justify-between">
+                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                     Test: show me
                  </div>
-                 <div className="text-gray-400 font-medium bg-white/5 px-4 py-1.5 rounded-full">
+                 <div className="rounded-full bg-surface-soft px-4 py-1.5 font-medium text-muted">
                      {currentIndex + 1} / {signs.length}
                  </div>
             </div>
 
-            <div className="text-center mb-8">
-                <h2 className="text-7xl font-bold text-white tracking-tight">
+            <div className="mb-8 text-center">
+                <h2 className="font-headline text-6xl tracking-tight text-ink md:text-7xl">
                     {currentSign.sign}
                 </h2>
             </div>
 
-            <div className="flex-grow w-full max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl relative">
-                <CameraTrainer 
-                    isActive={!isSuccessState} 
+            <div className="relative mx-auto h-full w-full max-w-2xl grow overflow-hidden rounded-xl">
+                <CameraTrainer
+                    isActive={!isSuccessState}
                     fps={5}
                     expectedSign={currentSign.sign}
                     onStablePrediction={handleStablePrediction}
@@ -93,22 +93,22 @@ export const TestMode = ({ level, subLevel, onComplete }) => {
 
                 <AnimatePresence>
                     {isSuccessState && (
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.9 }}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0 }}
-                            className="absolute inset-0 bg-green-500/90 backdrop-blur-sm z-40 flex items-center justify-center"
+                            className="absolute inset-0 z-40 flex items-center justify-center bg-primary"
                         >
-                            <div className="text-center text-white">
-                                <motion.div 
+                            <div className="text-center text-background">
+                                <motion.div
                                     initial={{ scale: 0 }}
                                     animate={{ scale: 1 }}
                                     transition={{ type: "spring", bounce: 0.5 }}
-                                    className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-green-500 text-5xl"
+                                    className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-background text-4xl text-primary"
                                 >
                                     ✓
                                 </motion.div>
-                                <h3 className="text-3xl font-bold">Perfect!</h3>
+                                <h3 className="font-headline text-3xl">Correct</h3>
                             </div>
                         </motion.div>
                     )}
@@ -117,15 +117,15 @@ export const TestMode = ({ level, subLevel, onComplete }) => {
 
             <AnimatePresence>
                 {showHint && !isSuccessState && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-6 max-w-2xl mx-auto w-full bg-orange-500/10 border border-orange-500/20 text-orange-200 p-4 rounded-xl flex items-start gap-3"
+                        className="mx-auto mt-6 flex w-full max-w-2xl items-start gap-3 rounded-lg border border-outline bg-surface-soft p-4 text-ink"
                     >
-                        <AlertTriangle className="w-5 h-5 mt-0.5 shrink-0 text-orange-400" />
+                        <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                         <div>
-                            <div className="font-bold text-orange-400 mb-1">Hint Available</div>
-                            <div className="text-sm">{currentSign.hint}</div>
+                            <div className="mb-1 font-semibold text-primary">Hint</div>
+                            <div className="text-sm leading-6">{currentSign.hint}</div>
                         </div>
                     </motion.div>
                 )}

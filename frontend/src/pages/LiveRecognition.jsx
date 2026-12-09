@@ -117,10 +117,10 @@ const LiveRecognition = () => {
         if (now - lastRequestAtRef.current < REQUEST_INTERVAL_MS) {
             return;
         }
-        
+
         isProcessingRef.current = true;
         lastRequestAtRef.current = now;
-        
+
         try {
             const browserLandmarks = extractBrowserLandmarks(meta?.video, meta?.timestamp ?? now);
             if (browserLandmarks === null) {
@@ -140,7 +140,7 @@ const LiveRecognition = () => {
             const response = await api.post('/asl/predict', {
                 features: Array.isArray(browserLandmarks) && browserLandmarks.length === 63 ? browserLandmarks : fallbackFrameData
             });
-            
+
             const data = response.data;
             if (data.error) {
                 if (data.error.includes("Server hand detector unavailable")) {
@@ -186,7 +186,7 @@ const LiveRecognition = () => {
                     landmarks_detected: data.landmarks_detected !== false,
                     source: data.source || 'unknown',
                 });
-                
+
                 if (stablePredictionRef.current.value === currentPred) {
                     stablePredictionRef.current.count += 1;
                 } else {
@@ -279,62 +279,68 @@ const LiveRecognition = () => {
     }, []);
 
     if (systemError && !isActive) return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-surface p-6 text-center">
-            <h2 className="text-xl font-bold text-white mb-4">Error loading translator</h2>
-            <p className="text-gray-400 mb-6">{systemError}</p>
-            <button onClick={() => window.location.reload()} className="px-6 py-2 bg-primary text-white rounded-full">Retry</button>
+        <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
+            <h2 className="mb-4 font-headline text-2xl text-ink">Error loading translator</h2>
+            <p className="mb-6 text-muted">{systemError}</p>
+            <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-background shadow-lift transition hover:bg-primary-strong"
+            >
+                Retry
+            </button>
         </div>
     );
 
     return (
-        <div className="p-6 md:p-8 pb-24 md:pb-8 max-w-7xl mx-auto h-full flex flex-col">
-            <header className="mb-6 flex justify-between items-center shrink-0">
-                <div>
-                    <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+        <div className="mx-auto flex h-full max-w-7xl flex-col p-4 pb-24 md:p-8 md:pb-8">
+            <header className="mb-6 flex shrink-0 items-center justify-between gap-4">
+                <div className="space-y-2">
+                    <h1 className="flex items-center gap-3 font-headline text-3xl tracking-tight text-ink md:text-4xl">
                         Sign Bridge Translator
                         {isActive && (
-                            <span className="flex h-3 w-3 relative">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                            <span className="relative flex h-3 w-3">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-danger opacity-75"></span>
+                                <span className="relative inline-flex h-3 w-3 rounded-full bg-danger"></span>
                             </span>
                         )}
                     </h1>
-                    <p className="text-gray-400">Production-grade ASL Fingerspelling system.</p>
+                    <p className="text-muted">Reads ASL hand signs from your webcam.</p>
                 </div>
                 <div className="flex items-center gap-4">
-                    <button 
+                    <button
                         onClick={toggleSession}
-                        className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-medium transition-all ${
-                            isActive ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' : 'bg-primary hover:bg-primary-light text-white'
+                        className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                            isActive ? 'border border-danger/40 bg-danger-soft text-danger' : 'bg-primary text-background shadow-lift hover:bg-primary-strong'
                         }`}
                     >
-                        {isActive ? <><Square className="w-4 h-4 fill-current" /> Stop</> : <><Play className="w-4 h-4 fill-current" /> Start</>}
+                        {isActive ? <><Square aria-hidden="true" className="w-4 h-4 fill-current" /> Stop</> : <><Play aria-hidden="true" className="w-4 h-4 fill-current" /> Start</>}
                     </button>
                 </div>
             </header>
 
             {(cameraError || systemError || historySaveError) && (
-                <div className={`border px-4 py-3 rounded-xl mb-6 flex items-center gap-3 shrink-0 transition-colors ${
+                <div role="alert" className={`mb-6 flex shrink-0 items-center gap-3 rounded-lg border px-4 py-3 transition-colors ${
                     systemError
-                        ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
+                        ? 'border-danger/40 bg-danger-soft text-danger'
                         : historySaveError
-                            ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
-                            : 'bg-red-500/10 border-red-500/20 text-red-400'
+                            ? 'border-outline bg-surface-soft text-ink'
+                            : 'border-danger/40 bg-danger-soft text-danger'
                 }`}>
-                    <span className="material-symbols-outlined">error</span>
+                    <span aria-hidden="true" className="material-symbols-outlined">error</span>
                     <span className="text-sm font-medium">{systemError || historySaveError || cameraError}</span>
                 </div>
             )}
 
             <div className="mb-4 md:hidden">
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                    <p className="text-xs text-on-surface-variant/50 uppercase font-bold tracking-widest mb-2">
-                        Live Output
+                <div className="surface-panel rounded-xl p-4">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
+                        Live output
                     </p>
-                    <p className="text-2xl font-bold text-white min-h-[2rem]">
+                    <p className="min-h-[2rem] font-headline text-2xl text-ink">
                         {activeDisplayText || 'Waiting for gesture...'}
                     </p>
-                    <p className="text-xs text-gray-400 mt-2">
+                    <p className="mt-2 text-xs text-muted">
                         {detectorStatus === 'no_hand'
                             ? 'Move one hand fully into frame'
                             : detectorStatus === 'detected'
@@ -344,52 +350,52 @@ const LiveRecognition = () => {
                 </div>
             </div>
 
-            <div className="flex-grow grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 overflow-visible md:overflow-hidden min-h-[500px]">
+            <div className="mb-6 grid min-h-[500px] grow grid-cols-1 gap-6 overflow-visible md:grid-cols-3 md:overflow-hidden">
                 {/* Camera View */}
-                <div className="md:col-span-2 relative bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center min-h-[320px] md:min-h-0">
+                <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-xl border border-outline bg-ink md:col-span-2 md:min-h-0">
                     {!isActive ? (
-                        <div className="text-center text-gray-500 z-10">
-                            <span className="material-symbols-outlined text-6xl mb-4 opacity-50">videocam_off</span>
+                        <div className="z-10 px-6 text-center text-background/70">
+                            <span aria-hidden="true" className="material-symbols-outlined mb-4 text-6xl opacity-50">videocam_off</span>
                             <p>Camera is paused. Click Start to begin.</p>
                         </div>
                     ) : (
                         <>
                             {/* Hidden video element for capture */}
-                            <video 
-                                ref={videoRef} 
-                                autoPlay 
-                                playsInline 
-                                muted 
-                                className="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none"
+                            <video
+                                ref={videoRef}
+                                autoPlay
+                                playsInline
+                                muted
+                                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
                             />
                             {/* Visible canvas for streaming & overlay */}
-                            <canvas 
-                                ref={canvasRef} 
-                                width={640} 
-                                height={480} 
-                                className="absolute inset-0 w-full h-full object-cover scale-x-[-1]"
+                            <canvas
+                                ref={canvasRef}
+                                width={640}
+                                height={480}
+                                className="absolute inset-0 h-full w-full scale-x-[-1] object-cover"
                             />
                             {/* SVG Overlay for landmarks representation or feedback */}
-                            <div className="absolute inset-0 pointer-events-none scale-x-[-1]">
+                            <div className="pointer-events-none absolute inset-0 scale-x-[-1]">
                                 <RecognitionOverlay active={predictionData?.landmarks_detected} />
                             </div>
-                            
+
                             {/* Status Pill */}
-                            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-2">
-                                <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-yellow-500'}`}></span>
-                                <span className="text-xs font-mono text-white/80 uppercase tracking-wider">
+                            <div className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-background/20 bg-ink/85 px-3 py-1.5">
+                                <span aria-hidden="true" className={`h-2 w-2 rounded-full ${isConnected ? 'bg-primary' : 'bg-subtle'}`}></span>
+                                <span role="status" className="font-mono text-xs uppercase tracking-wider text-background/80">
                                     {isConnected ? 'Connected' : 'Reconnecting...'}
                                 </span>
                             </div>
 
-                            <div className="absolute bottom-4 left-4 right-4 md:right-auto md:max-w-sm bg-black/65 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10">
-                                <p className="text-[10px] font-bold tracking-[0.18em] text-white/60 uppercase mb-1">
-                                    Live Output
+                            <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-background/20 bg-ink/85 px-4 py-3 md:right-auto md:max-w-sm">
+                                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-background/70">
+                                    Live output
                                 </p>
-                                <p className="text-xl md:text-2xl font-bold text-white leading-tight min-h-[1.75rem]">
+                                <p className="min-h-[1.75rem] font-headline text-xl leading-tight text-background md:text-2xl">
                                     {activeDisplayText || 'Waiting for gesture...'}
                                 </p>
-                                <p className="text-xs text-white/50 mt-1">
+                                <p className="mt-1 text-xs text-background/60">
                                     {detectorStatus === 'no_hand'
                                         ? 'Move one hand fully into frame'
                                         : detectorStatus === 'detected'
@@ -402,25 +408,26 @@ const LiveRecognition = () => {
                 </div>
 
                 {/* Panel with strict null-guards */}
-                <div className="flex flex-col gap-4 overflow-visible md:overflow-hidden min-h-[260px]">
+                <div className="flex min-h-[260px] flex-col gap-4 overflow-visible md:overflow-hidden">
                     <div className="flex flex-wrap items-center gap-3">
                         <button
+                            type="button"
                             onClick={resetSession}
-                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10"
+                            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-outline bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                         >
-                            <RotateCcw className="h-4 w-4" />
+                            <RotateCcw aria-hidden="true" className="h-4 w-4" />
                             Reset session
                         </button>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-subtle">
                             {transcript.length > 0 ? `${transcript.length} captured entries` : 'No saved entries in this session yet'}
                         </span>
                     </div>
                     {predictionData ? (
                         <PredictionDisplay data={predictionData} useNlp={false} />
                     ) : (
-                        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shrink-0">
-                            <p className="text-xs text-on-surface-variant/50 uppercase font-bold tracking-widest mb-2">Detector Status</p>
-                            <p className="text-lg font-semibold text-white">
+                        <div className="surface-panel shrink-0 rounded-xl p-6">
+                            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Detector status</p>
+                            <p className="text-lg font-semibold text-ink">
                                 {detectorStatus === 'no_hand'
                                     ? 'Hand not detected'
                                     : detectorStatus === 'error'
@@ -429,7 +436,7 @@ const LiveRecognition = () => {
                                             ? 'Searching for hand...'
                                             : 'Awaiting data...'}
                             </p>
-                            <p className="text-sm text-gray-400 mt-2">
+                            <p className="mt-2 text-sm text-muted">
                                 {detectorStatus === 'no_hand'
                                     ? 'Try moving your hand farther from the camera with your full palm visible.'
                                     : detectorStatus === 'error'

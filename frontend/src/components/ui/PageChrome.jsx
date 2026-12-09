@@ -1,69 +1,51 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Button from './Button';
 
 const navItems = [
-  { label: 'Platform', to: '/' },
-  { label: 'Solutions', href: '/#solutions' },
+  { label: 'How it works', href: '/#how-it-works' },
   { label: 'Translator', to: '/translator' },
-  { label: 'Demo', to: '/text-to-sign' },
+  { label: 'Learn', to: '/learn' },
+  { label: 'Support', to: '/support' },
 ];
-
-function BrandMark() {
-  return (
-    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
-      <span className="material-symbols-outlined material-filled text-2xl">sign_language</span>
-    </span>
-  );
-}
 
 export function BrandLogo({ compact = false }) {
   return (
-    <Link className="flex items-center gap-3 font-headline text-lg font-bold text-ink" to="/">
-      <BrandMark />
+    <Link className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-headline text-xl text-ink" to="/">
+      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
       {!compact && <span>Sign Bridge</span>}
     </Link>
   );
 }
 
-export function MarketingNav({ active = 'Platform' }) {
+export function MarketingNav({ active }) {
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-outline/70 bg-background/82 backdrop-blur-xl">
-      <nav aria-label="Main navigation" className="section-container flex h-20 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-outline bg-background/95 backdrop-blur">
+      <nav aria-label="Main navigation" className="section-container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
         <BrandLogo />
-        <div className="hidden items-center gap-2 md:flex">
-          {navItems.map((item) => {
-            const content = (
-              <span
-                className={
-                  item.label === active
-                    ? 'rounded-lg bg-surface-soft px-4 py-2 text-sm font-semibold text-ink'
-                    : 'rounded-lg px-4 py-2 text-sm font-semibold text-muted transition hover:bg-surface-soft hover:text-ink'
-                }
-              >
-                {item.label}
-              </span>
-            );
-
-            return item.href ? (
-              <a href={item.href} key={item.label}>
-                {content}
-              </a>
-            ) : (
-              <Link key={item.label} to={item.to}>
-                {content}
-              </Link>
-            );
-          })}
-        </div>
-        <div className="flex items-center gap-2">
-          <Button to="/login" variant="ghost">
-            Sign in
-          </Button>
-          <Button className="hidden sm:inline-flex" to="/signup" variant="primary">
-            Get started
-          </Button>
-        </div>
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          {navItems.map((item) => (
+            <li key={item.label} className="shrink-0">
+              {item.href ? (
+                <a className="rounded hover:text-ink" href={item.href}>
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  aria-current={item.label === active ? 'page' : undefined}
+                  className={`rounded hover:text-ink ${item.label === active ? 'text-ink underline underline-offset-4' : ''}`}
+                  to={item.to}
+                >
+                  {item.label}
+                </Link>
+              )}
+            </li>
+          ))}
+          <li className="shrink-0">
+            <Link className="rounded font-semibold text-ink hover:text-primary" to="/login">
+              Sign in
+            </Link>
+          </li>
+        </ul>
       </nav>
     </header>
   );
@@ -71,29 +53,23 @@ export function MarketingNav({ active = 'Platform' }) {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-outline/70 bg-background/86">
-      <div className="section-container flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-sm space-y-3">
+    <footer className="border-t border-outline bg-surface-container-low">
+      <div className="section-container flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <div className="max-w-sm space-y-2">
           <BrandLogo />
-          <p className="text-sm leading-6 text-muted">
-            AI sign language tools for more accessible conversations.
-          </p>
+          <p className="leading-6">A sign language translation project. Accuracy and status are listed on the home page.</p>
         </div>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-muted">
-          <Link className="hover:text-primary" to="/">
-            Privacy
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3">
+          <Link className="rounded hover:text-ink" to="/support">
+            Support
           </Link>
-          <Link className="hover:text-primary" to="/">
-            Terms
+          <Link className="rounded hover:text-ink" to="/login">
+            Sign in
           </Link>
-          <Link className="hover:text-primary" to="/">
-            Security
-          </Link>
-          <Link className="hover:text-primary" to="/">
-            Accessibility
+          <Link className="rounded hover:text-ink" to="/signup">
+            Create account
           </Link>
         </nav>
-        <p className="text-sm text-subtle">2026 Sign Bridge</p>
       </div>
     </footer>
   );

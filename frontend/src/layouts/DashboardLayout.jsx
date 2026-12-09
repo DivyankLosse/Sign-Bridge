@@ -12,29 +12,29 @@ const mobileItems = [
 
 const DashboardLayout = () => {
     return (
-        <div className="flex min-h-screen">
+        <div className="paper flex min-h-screen">
             <Sidebar />
-            <main className="flex-1 md:ml-72 min-h-screen relative flex flex-col">
+            <main className="relative flex min-h-screen flex-1 flex-col pb-24 md:ml-72 md:pb-0">
                 <Outlet />
-                
-                {/* Mobile Navigation */}
-                <nav className="md:hidden fixed bottom-0 left-0 right-0 min-h-16 bg-surface/85 backdrop-blur-xl border-t border-white/5 flex items-center justify-around px-2 py-2 z-50">
+
+                <nav
+                    aria-label="Mobile navigation"
+                    className="fixed inset-x-0 bottom-0 z-50 flex min-h-16 items-center justify-around border-t border-outline bg-background/95 px-2 py-2 backdrop-blur md:hidden"
+                >
                     {mobileItems.map((item) => (
                         <NavLink
                             key={item.to}
                             to={item.to}
                             className={({ isActive }) =>
-                                `flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-[10px] font-medium transition ${
-                                    item.primary
-                                        ? 'mx-1 -mt-7 h-14 max-w-[72px] rounded-full bg-gradient-to-br from-primary-container to-secondary-container text-white shadow-lg'
-                                        : isActive
-                                            ? 'text-primary'
-                                            : 'text-on-surface-variant/70'
-                                }`
+                                item.primary
+                                    ? 'mx-1 -mt-7 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-background shadow-lift focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary'
+                                    : `flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs font-medium transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
+                                        isActive ? 'text-primary' : 'text-muted'
+                                    }`
                             }
                         >
-                            <span className="material-symbols-outlined text-xl">{item.primary ? 'add' : item.icon}</span>
-                            {!item.primary && <span>{item.label}</span>}
+                            <span aria-hidden="true" className="material-symbols-outlined text-xl">{item.primary ? 'add' : item.icon}</span>
+                            {item.primary ? <span className="sr-only">{item.label}</span> : <span>{item.label}</span>}
                         </NavLink>
                     ))}
                 </nav>
