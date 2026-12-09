@@ -23,31 +23,32 @@ export const SubLevelEngine = ({ level, subLevel, onBack, onComplete }) => {
     };
 
     if (isFinished && completionData) {
-        return <FeedbackPanel 
-                  score={completionData.score} 
-                  xpGained={completionData.xpEarned} 
-                  streak={completionData.streak} 
-                  onClose={handleFeedbackClose} 
+        return <FeedbackPanel
+                  score={completionData.score}
+                  xpGained={completionData.xpEarned}
+                  streak={completionData.streak}
+                  onClose={handleFeedbackClose}
                />;
     }
 
     return (
-        <div className="w-full max-w-4xl mx-auto flex flex-col h-full min-h-[600px]">
-            <header className="flex items-center justify-between mb-6 shrink-0">
-                <button 
+        <div className="mx-auto flex h-full min-h-[600px] w-full max-w-4xl flex-col">
+            <header className="mb-6 flex shrink-0 items-center justify-between gap-4">
+                <button
+                    type="button"
                     onClick={onBack}
-                    className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors py-2 px-4 rounded-xl hover:bg-white/5"
+                    className="flex items-center gap-2 rounded-lg px-4 py-2 text-muted transition-colors hover:bg-surface-soft hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                    <ArrowLeft className="w-5 h-5" />
+                    <ArrowLeft aria-hidden="true" className="h-5 w-5" />
                     Exit {subLevel.title}
                 </button>
                 <div className="text-right">
-                    <div className="text-sm text-gray-500 font-bold uppercase tracking-wider">{level.title}</div>
-                    <div className="text-lg text-white font-medium">{subLevel.title}</div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">{level.title}</div>
+                    <div className="font-medium text-ink">{subLevel.title}</div>
                 </div>
             </header>
 
-            <div className="flex-grow flex flex-col relative w-full h-full">
+            <div className="relative flex h-full w-full grow flex-col">
                 {subLevel.type === 'learn' && (
                     <LearnMode level={level} onComplete={() => handleSubLevelComplete(100, 5)} />
                 )}

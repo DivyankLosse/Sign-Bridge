@@ -223,11 +223,17 @@ export const CameraTrainer = ({
 
     if (cameraError) {
         return (
-            <div className="w-full h-full min-h-[300px] flex flex-col items-center justify-center bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 p-6 text-center">
-                <CameraOff className="w-12 h-12 mb-4" />
-                <h3 className="text-xl font-bold mb-2">Camera Access Denied</h3>
-                <p className="text-red-400/80 mb-4">{cameraError}</p>
-                <button onClick={() => window.location.reload()} className="px-6 py-2 bg-red-500/20 hover:bg-red-500/30 rounded-xl transition-colors">Grant Permission & Reload</button>
+            <div className="flex h-full min-h-[300px] w-full flex-col items-center justify-center rounded-xl border border-danger/40 bg-danger-soft p-6 text-center text-danger">
+                <CameraOff aria-hidden="true" className="mb-4 h-12 w-12" />
+                <h3 className="mb-2 font-headline text-xl">Camera access denied</h3>
+                <p className="mb-4 text-sm">{cameraError}</p>
+                <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="rounded-lg border border-danger/40 bg-surface px-5 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-surface-soft"
+                >
+                    Grant permission and reload
+                </button>
             </div>
         );
     }
@@ -235,19 +241,19 @@ export const CameraTrainer = ({
     const showFallback = !isConnected || modelStatus === 'warming' || modelStatus === 'connecting' || modelStatus === 'error';
 
     return (
-        <div className="relative w-full h-full bg-black rounded-2xl overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-outline bg-ink">
             {showFallback && (
-                <div className="absolute inset-0 bg-black/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+                <div className="animate-fade-in absolute inset-0 z-20 flex flex-col items-center justify-center bg-ink/85 p-6 text-center">
                     {modelStatus === 'warming' ? (
-                        <RefreshCw className="w-12 h-12 text-blue-400 animate-spin mb-4" />
+                        <RefreshCw aria-hidden="true" className="mb-4 h-10 w-10 animate-spin text-background" />
                     ) : (
-                        <AlertCircle className="w-12 h-12 text-yellow-400 mb-4" />
+                        <AlertCircle aria-hidden="true" className="mb-4 h-10 w-10 text-background" />
                     )}
-                    <h3 className="text-xl font-bold text-white mb-2">
+                    <h3 className="mb-2 font-headline text-xl text-background">
                         {statusMessage}
                     </h3>
                     {modelStatus !== 'warming' && modelStatus !== 'error' && (
-                        <p className="text-gray-400 text-sm">Practicing without AI is still possible in Practice Mode.</p>
+                        <p className="text-sm text-background/70">Practicing without AI is still possible in Practice mode.</p>
                     )}
                 </div>
             )}
@@ -259,16 +265,16 @@ export const CameraTrainer = ({
                         autoPlay
                         playsInline
                         muted
-                        className="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
                     />
                     <canvas
                         ref={canvasRef}
                         width={640}
                         height={480}
-                        className={`absolute inset-0 w-full h-full object-cover scale-x-[-1] transition-opacity duration-300 ${showFallback ? 'opacity-30' : 'opacity-100'}`}
+                        className={`absolute inset-0 h-full w-full scale-x-[-1] object-cover transition-opacity duration-300 ${showFallback ? 'opacity-30' : 'opacity-100'}`}
                     />
                     {!showFallback && (
-                        <div className="absolute inset-0 pointer-events-none scale-x-[-1] z-10">
+                        <div className="pointer-events-none absolute inset-0 z-10 scale-x-[-1]">
                             <RecognitionOverlay active={predictionData?.landmarks_detected} />
                         </div>
                     )}
@@ -276,15 +282,15 @@ export const CameraTrainer = ({
             )}
 
             {!showFallback ? (
-                <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-4 py-2 rounded-xl text-white font-medium border border-white/10 flex flex-col gap-1 z-30">
+                <div className="absolute left-4 top-4 z-30 flex flex-col gap-1 rounded-xl border border-background/20 bg-ink/85 px-4 py-2 text-background">
                     <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]"></span>
-                        <span className="text-xs uppercase tracking-wider">AI Active</span>
+                        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary"></span>
+                        <span className="text-xs font-semibold uppercase tracking-wider">AI active</span>
                     </div>
                     {expectedSign && consecutiveCount > 0 && (
-                        <div className="flex gap-1 mt-1">
+                        <div className="mt-1 flex gap-1">
                             {Array.from({ length: STABILITY_WINDOW }).map((_, index) => (
-                                <div key={index} className={`h-1.5 w-4 rounded-full transition-all duration-200 ${index < consecutiveCount ? 'bg-green-400 shadow-[0_0_5px_rgba(74,222,128,0.5)]' : 'bg-white/20'}`} />
+                                <div key={index} className={`h-1.5 w-4 rounded-full transition-all duration-200 ${index < consecutiveCount ? 'bg-primary' : 'bg-background/25'}`} />
                             ))}
                         </div>
                     )}
@@ -292,8 +298,8 @@ export const CameraTrainer = ({
             ) : null}
 
             {!showFallback && predictionData?.raw_prediction && !expectedSign && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-md px-6 py-2 rounded-full border border-white/10 z-30">
-                    <span className="text-2xl font-bold text-white">{predictionData.raw_prediction}</span>
+                <div className="absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-full border border-background/20 bg-ink/85 px-6 py-2">
+                    <span className="font-headline text-2xl text-background">{predictionData.raw_prediction}</span>
                 </div>
             )}
         </div>

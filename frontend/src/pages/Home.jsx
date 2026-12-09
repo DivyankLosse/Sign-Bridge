@@ -79,7 +79,7 @@ const Home = () => {
                             </div>
                         </div>
                         <div className="w-full lg:w-1/2 relative group">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-purple-600 to-accent-cyan rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-purple-600 to-accent-cyan rounded-2xl blur-sm opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
                             <div className="relative w-full aspect-square md:aspect-video lg:aspect-square bg-cover bg-center rounded-2xl border border-white/10 shadow-2xl overflow-hidden" data-alt="Abstract visualization of digital data nodes and AI neural network connections glowing in blue and purple" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIqQasDpXYOIOeNIbX62VQGwOD5tjR5_cx5seesaKgJRHmjIT66CrOmtbU9AcIk--JEINn8H95V7qCOgh2jkQmPLW4nQXDi-iBGYB7Z7LxgUfca3E2YwjADYFuk4wwnL7a3nGFYF5cE6V3N2bb9XHdfpMKbDc2gggE30vBd_1QleUQSafBgFrPkNQeXuRpQjKQ3U1Dae-PFYY9t9HqWhLGq7V4oAekq36uq_Kf_kFI6RBFyH_kzZNIoKbV10EFJdfYikI0c9MgsqUa')" }}>
                                 <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-60"></div>
                                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-4">

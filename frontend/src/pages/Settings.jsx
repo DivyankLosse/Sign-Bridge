@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService } from '../services/userService';
-import { User, Settings as SettingsIcon, Globe, Palette, Save } from 'lucide-react';
+import { User, Settings as SettingsIcon, Globe, Save } from 'lucide-react';
+import Button from '../components/ui/Button';
+
+const inputClass =
+    'w-full rounded-lg border border-outline bg-surface px-4 py-3 text-ink placeholder:text-subtle focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary';
 
 const Settings = () => {
     const { user } = useAuth();
@@ -9,8 +13,7 @@ const Settings = () => {
     const [preferences, setPreferences] = useState({
         language: 'en-US',
         sign_language: 'asl',
-        theme: 'dark',
-        avatar_enabled: false
+        theme: 'dark'
     });
     const [loading, setLoading] = useState(false);
     const [saved, setSaved] = useState(false);
@@ -42,108 +45,70 @@ const Settings = () => {
     };
 
     return (
-        <div className="p-4 md:p-8 max-w-4xl mx-auto animate-fade-in pb-24 md:pb-8">
-            <header className="mb-10 flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
-                <div>
-                    <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-                        <SettingsIcon className="text-primary" />
-                        Account Settings
+        <div className="mx-auto max-w-4xl animate-fade-in p-4 pb-24 md:p-8 md:pb-8">
+            <header className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="space-y-2">
+                    <h1 className="flex items-center gap-3 font-headline text-3xl tracking-tight text-ink md:text-4xl">
+                        <SettingsIcon aria-hidden="true" className="h-7 w-7 text-primary" />
+                        Account settings
                     </h1>
-                    <p className="text-gray-400">Manage your profile, preferences, and display options.</p>
+                    <p className="text-muted">Change your display name and translation language.</p>
                 </div>
-                <button 
-                    onClick={handleSave}
-                    disabled={loading}
-                    className="flex items-center gap-2 bg-primary hover:bg-primary-light disabled:opacity-50 text-white px-6 py-2.5 rounded-xl font-medium transition-all"
-                >
-                    {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-5 h-5" />}
-                    {saved ? "Saved!" : "Save Changes"}
-                </button>
+                <Button onClick={handleSave} disabled={loading} className="self-start md:self-auto">
+                    {loading
+                        ? <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-background/40 border-t-background" />
+                        : <Save aria-hidden="true" className="h-4 w-4" />}
+                    {saved ? "Saved" : "Save changes"}
+                </Button>
             </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Profile Section */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                    <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                        <User className="w-5 h-5 text-primary" /> Profile
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <section className="surface-panel rounded-xl p-6">
+                    <h2 className="mb-6 flex items-center gap-2 font-headline text-xl text-ink">
+                        <User aria-hidden="true" className="h-5 w-5 text-primary" /> Profile
                     </h2>
-                    
+
                     <div className="space-y-5">
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
-                            <input 
-                                type="email" 
-                                value={user?.email || ''} 
+                            <label htmlFor="settings-email" className="mb-2 block text-sm font-medium text-ink">Email address</label>
+                            <input
+                                id="settings-email"
+                                type="email"
+                                value={user?.email || ''}
                                 disabled
-                                className="w-full bg-white/5 border border-transparent rounded-xl py-3 px-4 text-gray-500 cursor-not-allowed"
+                                className="w-full cursor-not-allowed rounded-lg border border-outline bg-surface-soft px-4 py-3 text-muted"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Display Name</label>
-                            <input 
-                                type="text" 
+                            <label htmlFor="settings-name" className="mb-2 block text-sm font-medium text-ink">Display name</label>
+                            <input
+                                id="settings-name"
+                                type="text"
+                                autoComplete="name"
                                 value={profile.full_name}
-                                onChange={(e) => setProfile({...profile, full_name: e.target.value})}
-                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-primary/50 transition-colors"
+                                onChange={(e) => setProfile({ ...profile, full_name: e.target.value })}
+                                className={inputClass}
                             />
                         </div>
                     </div>
-                </div>
+                </section>
 
-                {/* Preferences Section */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-8">
+                <section className="surface-panel rounded-xl p-6">
+                    <h2 className="mb-6 flex items-center gap-2 font-headline text-xl text-ink">
+                        <Globe aria-hidden="true" className="h-5 w-5 text-primary" /> Translation
+                    </h2>
                     <div>
-                        <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                            <Globe className="w-5 h-5 text-primary" /> Translation
-                        </h2>
-                        <div className="space-y-5">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Primary Sign Language</label>
-                                <select 
-                                    value={preferences.sign_language}
-                                    onChange={(e) => setPreferences({...preferences, sign_language: e.target.value})}
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-primary/50"
-                                >
-                                    <option value="asl">American Sign Language (ASL)</option>
-                                </select>
-                            </div>
-                            
-                            <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
-                                <div>
-                                    <h4 className="text-white font-medium">3D Avatar Representation</h4>
-                                    <p className="text-sm text-gray-400">Show 3D avatar during translations</p>
-                                </div>
-                                <label className="relative inline-flex items-center cursor-pointer">
-                                    <input 
-                                        type="checkbox" 
-                                        className="sr-only peer"
-                                        checked={preferences.avatar_enabled}
-                                        onChange={(e) => setPreferences({...preferences, avatar_enabled: e.target.checked})}
-                                    />
-                                    <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-                                </label>
-                            </div>
-                        </div>
+                        <label htmlFor="settings-sign-language" className="mb-2 block text-sm font-medium text-ink">Sign language</label>
+                        <select
+                            id="settings-sign-language"
+                            value={preferences.sign_language}
+                            onChange={(e) => setPreferences({ ...preferences, sign_language: e.target.value })}
+                            className={inputClass}
+                        >
+                            <option value="asl">American Sign Language (ASL)</option>
+                        </select>
                     </div>
-
-                    <div>
-                        <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                            <Palette className="w-5 h-5 text-primary" /> Display
-                        </h2>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">App Theme</label>
-                            <select 
-                                value={preferences.theme}
-                                onChange={(e) => setPreferences({...preferences, theme: e.target.value})}
-                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-primary/50"
-                            >
-                                <option value="dark">Dark Mode (Default)</option>
-                                <option value="light">Light Mode</option>
-                                <option value="system">System Preference</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
     );

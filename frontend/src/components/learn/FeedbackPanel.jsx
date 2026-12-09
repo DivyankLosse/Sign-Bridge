@@ -16,14 +16,14 @@ export const FeedbackPanel = ({ score, xpGained, streak, onClose }) => {
                     angle: 60,
                     spread: 55,
                     origin: { x: 0 },
-                    colors: ['#8b5cf6', '#3b82f6', '#10b981']
+                    colors: ['#a4551f', '#e3a36c', '#1c1b19']
                 });
                 confetti({
                     particleCount: 5,
                     angle: 120,
                     spread: 55,
                     origin: { x: 1 },
-                    colors: ['#8b5cf6', '#3b82f6', '#10b981']
+                    colors: ['#a4551f', '#e3a36c', '#1c1b19']
                 });
 
                 if (Date.now() < end) {
@@ -37,54 +37,53 @@ export const FeedbackPanel = ({ score, xpGained, streak, onClose }) => {
     const stars = score >= 90 ? 3 : score >= 50 ? 2 : 1;
 
     return (
-        <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+        <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
         >
-            <div className="bg-surface border border-white/10 rounded-3xl p-8 max-w-sm w-full text-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/20 to-transparent pointer-events-none" />
-
-                <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 relative">
-                    <Trophy className="w-10 h-10 text-primary" />
+            <div className="surface-panel relative w-full max-w-sm overflow-hidden rounded-xl p-8 text-center">
+                <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+                    <Trophy aria-hidden="true" className="h-10 w-10 text-primary" />
                     {streak > 0 && (
-                        <div className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full border-2 border-surface">
+                        <div className="absolute -right-2 -top-2 rounded-full border-2 border-surface bg-primary px-2 py-1 text-xs font-bold text-background">
                             {streak}x
                         </div>
                     )}
                 </div>
 
-                <h2 className="text-3xl font-bold text-white mb-2">Level Complete!</h2>
-                
-                <div className="flex justify-center gap-2 mb-6">
+                <h2 className="mb-2 font-headline text-3xl text-ink">Level complete</h2>
+
+                <div className="mb-6 flex justify-center gap-2">
                     {[1, 2, 3].map(i => (
-                        <motion.div 
+                        <motion.div
                             key={i}
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ delay: i * 0.2, type: "spring" }}
                         >
-                            <Star className={`w-10 h-10 ${i <= stars ? 'text-yellow-400 fill-current' : 'text-gray-600'}`} />
+                            <Star aria-hidden="true" className={`h-10 w-10 ${i <= stars ? 'fill-current text-primary' : 'text-outline'}`} />
                         </motion.div>
                     ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mb-8">
-                    <div className="bg-white/5 rounded-2xl p-4 border border-white/5">
-                        <div className="text-gray-400 text-sm mb-1 uppercase font-bold tracking-wider">Score</div>
-                        <div className="text-2xl font-bold text-white">{score}</div>
+                <div className="mb-8 grid grid-cols-2 gap-4">
+                    <div className="rounded-lg border border-outline bg-surface-soft p-4">
+                        <div className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Score</div>
+                        <div className="font-headline text-2xl text-ink">{score}</div>
                     </div>
-                    <div className="bg-primary/10 rounded-2xl p-4 border border-primary/20">
-                        <div className="text-primary text-sm mb-1 uppercase font-bold tracking-wider">XP Gained</div>
-                        <div className="text-2xl font-bold text-primary">+{xpGained}</div>
+                    <div className="rounded-lg border border-primary/30 bg-primary/10 p-4">
+                        <div className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">XP gained</div>
+                        <div className="font-headline text-2xl text-primary">+{xpGained}</div>
                     </div>
                 </div>
 
-                <button 
+                <button
+                    type="button"
                     onClick={onClose}
-                    className="w-full py-4 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition-all"
+                    className="w-full rounded-lg bg-primary py-3.5 font-semibold text-background shadow-lift transition-colors hover:bg-primary-strong focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                    Continue Journey
+                    Continue
                 </button>
             </div>
         </motion.div>

@@ -43,50 +43,51 @@ export const PracticeMode = ({ level, onComplete }) => {
     useEffect(() => () => clearAdvanceTimeout(), [clearAdvanceTimeout]);
 
     return (
-        <div className="flex flex-col h-full flex-grow relative">
+        <div className="relative flex h-full grow flex-col">
              {/* Progress Bar */}
-            <div className="absolute top-0 left-0 w-full h-1.5 bg-white/5 rounded-t-2xl overflow-hidden z-10">
-                <div 
-                    className="h-full bg-purple-500 transition-all duration-300"
+            <div className="absolute left-0 top-0 z-10 h-1.5 w-full overflow-hidden rounded-t-xl bg-surface-container-high">
+                <div
+                    className="h-full bg-primary transition-all duration-300"
                     style={{ width: `${((currentIndex) / signs.length) * 100}%` }}
                 />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-full flex-grow p-6">
-                
+            <div className="grid h-full grow grid-cols-1 gap-6 p-6 md:grid-cols-3">
+
                 {/* Info Panel */}
-                <div className="col-span-1 flex flex-col justify-center bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10">
-                    <div className="mb-4 text-purple-400 font-bold uppercase tracking-wider text-sm flex items-center justify-between">
-                        <span>Practice Mode</span>
+                <div className="surface-panel col-span-1 flex flex-col justify-center rounded-xl p-6">
+                    <div className="mb-4 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                        <span>Practice</span>
                         <span>{currentIndex + 1} / {signs.length}</span>
                     </div>
-                    
-                    <h2 className="text-5xl font-bold text-white mb-6">
+
+                    <h2 className="mb-6 font-headline text-5xl text-ink">
                         {currentSign.sign}
                     </h2>
 
-                    <div className="bg-purple-500/10 border border-purple-500/20 text-purple-100 p-4 rounded-xl mb-6 flex items-start gap-3">
-                        <Info className="w-5 h-5 mt-0.5 shrink-0" />
-                        <span className="text-sm shadow-inner">{currentSign.hint}</span>
+                    <div className="mb-6 flex items-start gap-3 rounded-lg border border-outline bg-surface-soft p-4 text-ink">
+                        <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <span className="text-sm leading-6">{currentSign.hint}</span>
                     </div>
 
-                    <button 
+                    <button
+                        type="button"
                         onClick={handleNext}
-                        className="mt-auto py-3 w-full bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2"
+                        className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg border border-outline bg-surface py-3 font-semibold text-ink transition-colors hover:bg-surface-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                        {currentIndex === signs.length - 1 ? 'Finish Practice' : 'Skip / Next'}
-                        {isMatched && <Check className="w-4 h-4 text-green-400" />}
+                        {currentIndex === signs.length - 1 ? 'Finish practice' : 'Skip or next'}
+                        {isMatched && <Check aria-label="Matched" className="h-4 w-4 text-primary" />}
                     </button>
-                    
-                    <p className="text-xs text-gray-500 mt-4 text-center">
-                        Try copying the sign until the AI recognizes it. Correct signs move ahead automatically.
+
+                    <p className="mt-4 text-center text-xs leading-5 text-subtle">
+                        Copy the sign until the AI recognises it. A correct sign moves you on automatically.
                     </p>
                 </div>
 
                 {/* Camera View */}
-                <div className="col-span-1 md:col-span-2 h-[400px] md:h-auto rounded-2xl overflow-hidden relative">
-                     <CameraTrainer 
-                         isActive={true} 
+                <div className="col-span-1 relative h-[400px] overflow-hidden rounded-xl md:col-span-2 md:h-auto">
+                     <CameraTrainer
+                         isActive={true}
                          fps={5}
                          onStablePrediction={handleStablePrediction}
                          onRawPrediction={(data) => {
@@ -98,12 +99,13 @@ export const PracticeMode = ({ level, onComplete }) => {
 
                      {/* Success Indicator Overlay */}
                      <div
-                        className={`absolute top-4 right-4 bg-green-500/20 backdrop-blur-md border border-green-500 text-green-400 px-4 py-2 rounded-xl flex items-center gap-2 font-bold pointer-events-none transition-all duration-200 ${
-                            isMatched ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+                        role="status"
+                        className={`pointer-events-none absolute right-4 top-4 z-30 flex items-center gap-2 rounded-lg border border-primary bg-primary px-4 py-2 font-semibold text-background shadow-lift transition-all duration-200 ${
+                            isMatched ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
                         }`}
                      >
-                         <Check className="w-5 h-5" />
-                         Match! Moving on...
+                         <Check aria-hidden="true" className="h-5 w-5" />
+                         Match. Moving on.
                      </div>
                 </div>
             </div>

@@ -40,8 +40,7 @@ export default function Signup() {
           Join the <span className="text-secondary">Revolution</span>
         </>
       }
-      description="Create your account to unlock advanced sign language translation across devices. Your digital inclusivity starts here."
-      badge="Early Access"
+      description="Create an account to save your translations and history."
       footerLink={{
         copy: "Already have an account?",
         to: '/login',

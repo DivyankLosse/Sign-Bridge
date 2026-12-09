@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const Header = ({ title }) => {
     // Basic standard actions if none provided
     return (
-        <header className="flex-shrink-0 flex items-center justify-between border-b border-slate-200 dark:border-white/5 px-6 py-4 bg-white/80 dark:bg-[#151022]/90 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300">
+        <header className="shrink-0 flex items-center justify-between border-b border-slate-200 dark:border-white/5 px-6 py-4 bg-white/80 dark:bg-[#151022]/90 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300">
             <div className="flex items-center gap-4">
                 {/* Mobile Menu Trigger (Visible on small screens) */}
                 <div className="lg:hidden text-slate-900 dark:text-white cursor-pointer hover:bg-slate-100 dark:hover:bg-white/10 p-2 rounded-lg transition-colors">
